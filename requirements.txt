@@ -1,0 +1,15 @@
+# ── Core engine (video + photo spoofer) ─────────────────────────────
+Pillow>=10.0          # image processing (photo geometry, thumbnails)
+numpy>=1.24           # array math (grain, PDQ)
+pdqhash>=0.2.8        # Meta's PDQ perceptual hash (uniqueness gate)
+tqdm>=4.65            # CLI progress bar
+
+# ── Web interface  (api_server.py — video + photo, modern frontend) ──
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pydantic>=2.0
+
+# ── System dependencies (NOT pip — install separately, see README) ───
+#   • ffmpeg  >= 5.0  built with libx265   (video encoding)
+#   • exiftool >= 12                        (metadata injection)

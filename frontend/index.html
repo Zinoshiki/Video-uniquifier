@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video & Photo Uniquifier - Premium Metadata Spoofer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Style CSS Custom -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header animate-fade-in">
+            <div class="header-logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="url(#logo-grad)" />
+                    <path d="M15 9L9 15M9 9L15 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8b5cf6" />
+                            <stop offset="1" stop-color="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="header-text">
+                    <h1>Video & Photo Uniquifier</h1>
+                    <p class="subtitle">Destruction d'empreinte & Métadonnées Apple Authentiques</p>
+                </div>
+            </div>
+            <div class="system-status" id="system-status">
+                <span class="status-dot-loading"></span> Vérification système...
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav animate-fade-in">
+            <button class="nav-tab active" data-tab="tab-generate-video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                    <path d="m22 7-8.5 5 8.5 5Z"/>
+                </svg>
+                🎥 Vidéo Uniquifier
+            </button>
+            <button class="nav-tab" data-tab="tab-generate-photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+                📸 Photo Uniquifier
+            </button>
+            <button class="nav-tab" data-tab="tab-inspect">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                🔍 Inspecteur Forensic
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- 2-Column Grid Layout for Generators (Video / Photo) -->
+            <div class="grid-layout" id="generator-layout">
+                <!-- Left Column: Settings Panel (switched dynamically by tabs) -->
+                <div class="settings-panel-container">
+                    
+                    <!-- ── TAB 1: VIDEO SETTINGS ────────────────────────────────────── -->
+                    <div id="tab-generate-video" class="tab-content active animate-fade-in">
+                        <div class="settings-panel">
+                            <!-- Inputs Area -->
+                            <div class="panel-section">
+                                <h2 class="section-title">1. Vidéos sources</h2>
+                                <div class="drop-zone" id="file-drop-zone-video">
+                                    <svg class="drop-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                    <p class="drop-text">Glissez vos vidéos (.mp4, .mov) ici ou</p>
+                                    <button class="btn-secondary" id="btn-browse-files-video">📁 Parcourir</button>
+                                    <input type="file" id="input-files-video" multiple accept="video/*,.mov,.mp4" style="display: none;">
+                                </div>
+                                <div class="selected-files-container" id="selected-files-list-video" style="display: none;">
+                                    <div class="files-header">
+                                        <span id="files-count-video">0 fichier(s) sélectionné(s)</span>
+                                        <button class="btn-text-danger" id="btn-clear-files-video">Tout vider</button>
+                                    </div>
+                                    <ul class="files-list" id="files-list-ul-video"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Output Location -->
+                            <div class="panel-section">
+                                <h2 class="section-title">2. Destination & Nom</h2>
+                                <div class="form-row">
+                                    <div class="form-group flex-3">
+                                        <label for="out-dir-video">Dossier de sortie</label>
+                                        <div class="input-with-btn">
+                                            <input type="text" id="out-dir-video" value="variants" placeholder="Ex: D:\sorties\variants">
+                                            <button class="btn-icon btn-browse-folder" data-target="out-dir-video" title="Choisir un dossier">📁</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="prefix-video">Préfixe de fichier</label>
+                                        <input type="text" id="prefix-video" value="reel">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parameters -->
+                            <div class="panel-section">
+                                <h2 class="section-title">3. Paramètres de génération</h2>
+                                <div class="form-group">
+                                    <div class="label-with-value">
+                                        <label for="count-slider-video">Nombre de variantes par vidéo</label>
+                                        <span class="value-badge" id="count-value-video">10</span>
+                                    </div>
+                                    <div class="slider-container">
+                                        <input type="range" id="count-slider-video" min="1" max="500" value="10" class="custom-slider count-slider" data-target="count-number-video" data-badge="count-value-video">
+                                        <input type="number" id="count-number-video" min="1" max="500" value="10" class="custom-number count-number" data-target="count-slider-video" data-badge="count-value-video">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mode GPS</label>
+                                    <div class="segmented-control">
+                                        <label class="segment-option">
+                                            <input type="radio" name="gps-mode-video" value="with-gps">
+                                            <span class="segment-label">Avec GPS (iPhone réel)</span>
+                                        </label>
+                                        <label class="segment-option">
+                                            <input type="radio" name="gps-mode-video" value="no-gps" checked>
+                                            <span class="segment-label">Sans GPS (Épuré)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" id="cities-group-video" style="display: none;">
+                                    <label>Pool de villes GPS (Sélectionnez-en au moins une)</label>
+                                    <div class="cities-grid cities-checkboxes" id="cities-checkboxes-video">
+                                        <div class="loading-placeholder">Chargement des villes...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Advanced options Accordion -->
+                                <details class="advanced-accordion">
+                                    <summary>Options avancées</summary>
+                                    <div class="accordion-content">
+                                        <label class="checkbox-container" style="margin-bottom: 12px;">
+                                            <input type="checkbox" id="enable-speed-video">
+                                            <span class="checkmark"></span>
+                                            Activer la variation de vitesse de ±7% (recommandé si contournement difficile)
+                                        </label>
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="enable-flip-video">
+                                            <span class="checkmark"></span>
+                                            Activer le miroir horizontal (≈ double la capacité de variantes uniques ; à n'utiliser que sur les vidéos sans texte/logo)
+                                        </label>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <button class="btn-primary btn-large btn-run" id="btn-run-video" data-type="video">
+                                <span class="btn-content">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M12 5v14M5 12h14" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                    📥 Ajouter à la file d'attente
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ── TAB 2: PHOTO SETTINGS ────────────────────────────────────── -->
+                    <div id="tab-generate-photo" class="tab-content animate-fade-in">
+                        <div class="settings-panel">
+                            <!-- Inputs Area -->
+                            <div class="panel-section">
+                                <h2 class="section-title">1. Photos sources</h2>
+                                <div class="drop-zone" id="file-drop-zone-photo">
+                                    <svg class="drop-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                    <p class="drop-text">Glissez vos photos (jpg, png, heic) ici ou</p>
+                                    <button class="btn-secondary" id="btn-browse-files-photo">📁 Parcourir</button>
+                                    <input type="file" id="input-files-photo" multiple accept="image/*,.heic" style="display: none;">
+                                </div>
+                                <div class="selected-files-container" id="selected-files-list-photo" style="display: none;">
+                                    <div class="files-header">
+                                        <span id="files-count-photo">0 fichier(s) sélectionné(s)</span>
+                                        <button class="btn-text-danger" id="btn-clear-files-photo">Tout vider</button>
+                                    </div>
+                                    <ul class="files-list" id="files-list-ul-photo"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Output Location -->
+                            <div class="panel-section">
+                                <h2 class="section-title">2. Destination & Nom</h2>
+                                <div class="form-row">
+                                    <div class="form-group flex-3">
+                                        <label for="out-dir-photo">Dossier de sortie</label>
+                                        <div class="input-with-btn">
+                                            <input type="text" id="out-dir-photo" value="variants" placeholder="Ex: D:\sorties\variants">
+                                            <button class="btn-icon btn-browse-folder" data-target="out-dir-photo" title="Choisir un dossier">📁</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="prefix-photo">Préfixe de fichier</label>
+                                        <input type="text" id="prefix-photo" value="photo">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parameters -->
+                            <div class="panel-section">
+                                <h2 class="section-title">3. Paramètres de génération</h2>
+                                <div class="form-group">
+                                    <div class="label-with-value">
+                                        <label for="count-slider-photo">Nombre de variantes par photo</label>
+                                        <span class="value-badge" id="count-value-photo">10</span>
+                                    </div>
+                                    <div class="slider-container">
+                                        <input type="range" id="count-slider-photo" min="1" max="500" value="10" class="custom-slider count-slider" data-target="count-number-photo" data-badge="count-value-photo">
+                                        <input type="number" id="count-number-photo" min="1" max="500" value="10" class="custom-number count-number" data-target="count-slider-photo" data-badge="count-value-photo">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mode GPS</label>
+                                    <div class="segmented-control">
+                                        <label class="segment-option">
+                                            <input type="radio" name="gps-mode-photo" value="with-gps">
+                                            <span class="segment-label">Avec GPS (iPhone réel)</span>
+                                        </label>
+                                        <label class="segment-option">
+                                            <input type="radio" name="gps-mode-photo" value="no-gps" checked>
+                                            <span class="segment-label">Sans GPS (Épuré)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" id="cities-group-photo" style="display: none;">
+                                    <label>Pool de villes GPS (Sélectionnez-en au moins une)</label>
+                                    <div class="cities-grid cities-checkboxes" id="cities-checkboxes-photo">
+                                        <div class="loading-placeholder">Chargement des villes...</div>
+                                    </div>
+                                </div>
+
+                                <!-- Advanced options Accordion -->
+                                <details class="advanced-accordion">
+                                    <summary>Options avancées</summary>
+                                    <div class="accordion-content">
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="enable-flip-photo">
+                                            <span class="checkmark"></span>
+                                            Activer le miroir horizontal (≈ double la capacité de variantes uniques ; à n'utiliser que sur les photos sans texte/logo)
+                                        </label>
+                                    </div>
+                                </details>
+                            </div>
+
+                            <button class="btn-primary btn-large btn-run" id="btn-run-photo" data-type="photo">
+                                <span class="btn-content">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M12 5v14M5 12h14" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                    📥 Ajouter à la file d'attente
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Shared Queue Dashboard & Console -->
+                <div class="status-panel">
+                    <!-- Queue List Section -->
+                    <div class="panel-section flex-column" style="height: auto; max-height: 280px; overflow-y: auto;">
+                        <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h2 class="section-title" style="margin-bottom: 0;">File d'attente</h2>
+                            <button class="btn-secondary btn-sm" id="btn-clear-completed" style="padding: 4px 10px; font-size: 11px;">🗑️ Nettoyer terminés</button>
+                        </div>
+                        <div class="queue-container" id="queue-container">
+                            <!-- Dynamic job cards -->
+                            <div class="queue-empty-state" id="queue-empty-state" style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 20px 10px;">
+                                Aucune tâche en cours. Configurez un Reel ou une Photo à gauche et cliquez sur "Ajouter".
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Console logs Section -->
+                    <div class="panel-section flex-grow flex-column" style="min-height: 350px;">
+                        <h2 class="section-title" id="console-title" style="display: flex; justify-content: space-between; align-items: center;">
+                            Console de log
+                            <span class="badge-running" id="badge-running-status" style="display: none;">En cours</span>
+                        </h2>
+                        <!-- Terminal console -->
+                        <div class="terminal-container flex-grow">
+                            <div class="terminal-header">
+                                <div class="terminal-buttons">
+                                    <span class="t-btn red"></span>
+                                    <span class="t-btn yellow"></span>
+                                    <span class="t-btn green"></span>
+                                </div>
+                                <div class="terminal-title" id="terminal-job-title">Sélectionnez une tâche</div>
+                                <button class="btn-clear-console" id="btn-clear-console" title="Effacer la console">🗑️</button>
+                            </div>
+                            <div class="terminal-body" id="console-output">
+                                <div class="console-line system">Les logs de la tâche sélectionnée s'afficheront ici.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAB 3: INSPECT ────────────────────────────────────────────── -->
+            <section id="tab-inspect" class="tab-content animate-slide-up">
+                <div class="grid-layout single-column">
+                    <div class="settings-panel">
+                        <div class="panel-section">
+                            <h2 class="section-title">Inspecter un fichier généré</h2>
+                            <p class="section-subtitle">Vérifie l'injection de métadonnées iPhone réelles (Vidéo ou Photo) et l'absence totale de signatures d'outils d'édition.</p>
+                            
+                            <div class="form-row">
+                                <div class="drop-zone flex-grow" id="inspect-drop-zone">
+                                    <svg class="drop-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                    <p class="drop-text" id="inspect-drop-text">Glissez une vidéo (.mov) ou une photo (.jpg) ici ou cliquez pour choisir</p>
+                                    <button class="btn-secondary" id="btn-browse-inspect-file">📁 Parcourir</button>
+                                    <input type="file" id="inspect-file-input" accept="video/*,image/*,.mov,.mp4,.jpg,.jpeg,.png,.heic" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="selected-inspect-file" id="selected-inspect-file" style="display: none;">
+                                <span>Fichier sélectionné : <strong id="inspect-filename">video.mov</strong></span>
+                                <button class="btn-text-danger" id="btn-clear-inspect">Annuler</button>
+                            </div>
+
+                            <button class="btn-primary btn-large" id="btn-inspect" style="margin-top: 20px;">
+                                <span class="btn-content">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                                    </svg>
+                                    Lancer l'inspection forensic
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Inspection Results -->
+                        <div class="panel-section" id="inspect-results-section" style="display: none;">
+                            <h2 class="section-title">Rapport forensic</h2>
+                            <div class="terminal-container" style="height: 450px;">
+                                <div class="terminal-header">
+                                    <div class="terminal-buttons">
+                                        <span class="t-btn red"></span>
+                                        <span class="t-btn yellow"></span>
+                                        <span class="t-btn green"></span>
+                                    </div>
+                                    <div class="terminal-title">metadata_report.txt</div>
+                                </div>
+                                <div class="terminal-body code-font" id="inspect-report-output">
+                                    <!-- Dynamic report content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Video & Photo Uniquifier v3.0 · Sécurisé par isolation de bac à sable local</p>
+        </footer>
+    </div>
+
+    <!-- Script JS -->
+    <script src="main.js"></script>
+</body>
+</html>

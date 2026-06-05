@@ -1,0 +1,8 @@
+[
+  {"name": "Paris Centre",     "lat": 48.8588, "lon": 2.3469,  "alt": 35},
+  {"name": "Paris Marais",     "lat": 48.8566, "lon": 2.3522,  "alt": 33},
+  {"name": "Paris Montmartre", "lat": 48.8867, "lon": 2.3431,  "alt": 130},
+  {"name": "Paris Saint-Germain", "lat": 48.8534, "lon": 2.3325, "alt": 36},
+  {"name": "Boulogne",         "lat": 48.8355, "lon": 2.2444,  "alt": 42},
+  {"name": "Vincennes",        "lat": 48.8477, "lon": 2.4389,  "alt": 58}
+]
